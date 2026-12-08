@@ -35,7 +35,7 @@ const hasStrip = `/public${previewDir}/strip.webp` in previewFiles;
   <article class:list={{ 'project-detail': true, shell: !isMetaAds, 'meta-ads-detail': isMetaAds }}>
     <a class="back-link" href={`${base}projects/`}>← Balik ke semua project</a>
     {hasStrip && <div class="work-strip" aria-hidden="true"
-      style={`--strip: url("${assetUrl(previewDir + '/strip.webp')}"); --period: ${Math.min(6, completeGallery.length) * 126}px`}>
+      style={`--strip: url("${assetUrl(previewDir + '/strip.webp')}"); --period: ${Math.min(6, completeGallery.length) * 144}px`}>
       <div></div>
     </div>}
     <div class="detail-layout">

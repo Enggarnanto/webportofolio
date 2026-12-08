@@ -146,9 +146,9 @@
   box-shadow: 0 5px 18px #17385a15;
 }
 .work-strip > div {
-  height: 84px;
+  height: 112px;
   width: calc(100% + var(--period));
-  background: var(--strip) left center / var(--period) 84px repeat-x;
+  background: var(--strip) left center / var(--period) 100% repeat-x;
   animation: gallery-drift 32s linear infinite;
 }
 @keyframes gallery-drift { to { transform: translateX(calc(-1 * var(--period))); } }
