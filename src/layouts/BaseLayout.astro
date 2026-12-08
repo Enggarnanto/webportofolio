@@ -41,7 +41,10 @@ const isProjects = currentPath.includes('/projects');
         <span>Galih Enggarnanto</span>
       </a>
 
-      <nav aria-label="Navigasi utama">
+      <button class="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" hidden>
+        <span aria-hidden="true">☰</span> Menu
+      </button>
+      <nav id="primary-nav" aria-label="Navigasi utama">
         <a href={`${base}#about`}>Tentang</a>
         <a class:list={{ active: isProjects }} href={`${base}projects/`}>Project</a>
         <a href={`${base}#our-client`}>Our Client</a>
@@ -67,6 +70,25 @@ const isProjects = currentPath.includes('/projects');
     </footer>
 
     <script>
+      const toggle = document.querySelector<HTMLButtonElement>('.nav-toggle');
+      const nav = document.querySelector<HTMLElement>('#primary-nav');
+      if (toggle && nav) {
+        const mobile = window.matchMedia('(max-width: 720px)');
+        const close = () => toggle.setAttribute('aria-expanded', 'false');
+        toggle.hidden = false;
+        toggle.addEventListener('click', () => {
+          toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
+        });
+        nav.addEventListener('click', close);
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+            close();
+            toggle.focus();
+          }
+        });
+        mobile.addEventListener('change', close);
+        window.addEventListener('pageshow', close);
+      }
       const button = document.querySelector<HTMLButtonElement>('.theme-toggle');
       button?.addEventListener('click', () => {
         const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
