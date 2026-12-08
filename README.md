@@ -45,19 +45,14 @@ github: "https://github.com/username/repo" # opsional
 
 Untuk custom domain, set environment variable `SITE_URL` atau ganti nilai `site` dalam `astro.config.mjs`.
 
-## Decap CMS
+## Pengelolaan konten
 
-Antarmuka CMS tersedia di `/admin/`. Konfigurasi koleksi project berada di `public/admin/config.yml` dan menggunakan Decap Turbo agar autentikasi GitHub dapat berjalan tanpa server OAuth sendiri.
+Website ini sengaja dibuat raw dan statis tanpa panel admin atau CMS. Semua project disimpan sebagai file Markdown di `src/content/projects/` dan perubahan dilakukan langsung melalui Git.
 
-Sebelum login pertama:
+Setelah menambah atau mengubah project, jalankan `npm run build` untuk memeriksa hasilnya, lalu commit dan push ke GitHub:
 
-1. Buat akun gratis di [Decap Turbo](https://turbo.decapcms.org/signup).
-2. Hubungkan GitHub dan batasi akses GitHub App ke repository `Enggarnanto/webportofolio`.
-3. Buat site dengan pengaturan berikut:
-   - Repo: `Enggarnanto/webportofolio`
-   - Branch: `main`
-   - Config path: `public/admin/config.yml`
-   - Admin URL: `https://enggarnanto.github.io/webportofolio/admin/`
-4. Salin Site ID dari halaman Overview dan masukkan ke `turbo_site_id` di `public/admin/config.yml`.
-
-Setiap penyimpanan dari CMS akan membuat commit ke branch `main` dan memicu deploy GitHub Pages.
+```bash
+git add src/content/projects
+git commit -m "Update project portfolio"
+git push origin main
+```
