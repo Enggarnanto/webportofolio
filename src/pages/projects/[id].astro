@@ -14,6 +14,7 @@ interface Props {
 const { project } = Astro.props;
 const { Content } = await render(project);
 const { title, description, category, technologies, status, role, startDate, endDate, gallery, galleryFolder, galleryCount, galleryAlt, videos, ads, demo, github } = project.data;
+const isMetaAds = project.id === 'meta-ads-scaling-2025-2026';
 const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
 const assetUrl = (path: string) => /^https?:\/\//.test(path) ? path : `${base}${path.replace(/^\//, '')}`;
 const monthYear = new Intl.DateTimeFormat('id-ID', { month: 'long', year: 'numeric' });
@@ -28,24 +29,43 @@ const completeGallery = generatedGallery.length > 0 ? generatedGallery : gallery
 ---
 
 <BaseLayout title={`${title} — Galih Enggarnanto`} description={description}>
-  <article class="project-detail shell">
+  <article class:list={{ 'project-detail': true, shell: !isMetaAds, 'meta-ads-detail': isMetaAds }}>
     <a class="back-link" href={`${base}projects/`}>← Balik ke semua project</a>
     <div class="detail-layout">
       <div class="detail-copy">
-        <header class="detail-header">
-          <p class="kicker">{category} / {startDate.getFullYear()}</p>
-          <h1>{title}</h1>
-          <p class="detail-intro">{description}</p>
-          <dl class="project-facts">
-            <div><dt>Status</dt><dd>{status}</dd></div>
-            <div><dt>Mulai</dt><dd>{monthYear.format(startDate)}</dd></div>
-            <div><dt>Selesai</dt><dd>{endDate ? monthYear.format(endDate) : 'Sekarang'}</dd></div>
-            <div><dt>Peran</dt><dd>{role}</dd></div>
-            <div><dt>Keahlian</dt><dd>{technologies.join(', ')}</dd></div>
-          </dl>
-        </header>
+        {isMetaAds ? (
+          <header class="meta-hero">
+            <div class="meta-hero-copy">
+              <p class="kicker">{category} · 2025—2026</p>
+              <h1>Scaling ads.<br /><em>Growing value.</em></h1>
+              <p class="detail-intro">{description}</p>
+              <a class="meta-hero-cta" href="#case-study">Lihat studi kasus <span>↓</span></a>
+            </div>
+            <div class="meta-hero-stage" aria-label="Ringkasan performa Meta Ads">
+              <div class="meta-orbit meta-orbit-one"></div>
+              <div class="meta-orbit meta-orbit-two"></div>
+              <div class="meta-hero-core"><strong>22.4<span>x</span></strong><small>True blended ROAS</small></div>
+              <div class="meta-float meta-float-left"><b>Rp 1,08 M</b><span>Total sales value</span></div>
+              <div class="meta-float meta-float-right"><b>+113,5%</b><span>Budget scaling</span></div>
+              <span class="meta-star" aria-hidden="true">✦</span>
+            </div>
+          </header>
+        ) : (
+          <header class="detail-header">
+            <p class="kicker">{category} / {startDate.getFullYear()}</p>
+            <h1>{title}</h1>
+            <p class="detail-intro">{description}</p>
+            <dl class="project-facts">
+              <div><dt>Status</dt><dd>{status}</dd></div>
+              <div><dt>Mulai</dt><dd>{monthYear.format(startDate)}</dd></div>
+              <div><dt>Selesai</dt><dd>{endDate ? monthYear.format(endDate) : 'Sekarang'}</dd></div>
+              <div><dt>Peran</dt><dd>{role}</dd></div>
+              <div><dt>Keahlian</dt><dd>{technologies.join(', ')}</dd></div>
+            </dl>
+          </header>
+        )}
 
-        <div class="detail-body">
+        <div id={isMetaAds ? 'case-study' : undefined} class="detail-body">
           <div class="prose"><Content /></div>
           <aside class="detail-links">
             <span>Kontribusi</span>
