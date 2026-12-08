@@ -359,8 +359,52 @@ a.tools-card:hover, .service-pills a:hover {
   font-weight: 600;
   color: var(--muted);
 }
-.service-invite h2, .tools-intro h2, .future-heading h2 { margin: 0; }
+.service-invite h2, .tools-intro h2, .future-heading h2, .clients-heading h2 { margin: 0; }
 .tools-invite { border-top: 1px solid var(--line); }
+
+.clients-heading { margin-bottom: 28px; }
+.client-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.client-grid li {
+  display: grid;
+  place-items: center;
+  height: 88px;
+  padding: 14px 16px;
+  background: white;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-inner);
+  box-shadow: var(--card-shadow);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.client-grid li:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--card-shadow-hover);
+  border-color: #c5d4ea;
+}
+.client-grid img {
+  max-width: 100%;
+  max-height: 54px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+@media (max-width: 600px) {
+  .client-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .client-grid li {
+    height: 76px;
+    padding: 12px;
+  }
+  .client-grid img { max-height: 46px; }
+}
 .text-link, .cv-link, .meta-hero-cta {
   border-radius: var(--radius-pill);
   font-weight: 600;
@@ -515,6 +559,7 @@ a.tools-card:hover, .service-pills a:hover {
   }
   .tool-list > span,
   .project-card,
+  .client-grid li,
   a.tools-card,
   .service-pills a,
   .text-link,
@@ -526,6 +571,7 @@ a.tools-card:hover, .service-pills a:hover {
   }
   .tool-list > span:hover,
   .project-card:hover,
+  .client-grid li:hover,
   a.tools-card:hover,
   .service-pills a:hover,
   .text-link:hover,
