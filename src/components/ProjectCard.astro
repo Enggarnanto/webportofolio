@@ -5,12 +5,18 @@ interface Props {
   project: CollectionEntry<'projects'>;
   index?: number;
   cover?: string;
+  eager?: boolean;
 }
 
-const { project, index = 1, cover: coverOverride } = Astro.props;
+const { project, index = 1, cover: coverOverride, eager = false } = Astro.props;
 const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
 const { title, description, category, technologies, accent, startDate, endDate, cover } = project.data;
 const selectedCover = coverOverride ?? cover;
+const thumbnails = import.meta.glob('/public/thumbs/**/*.400.webp');
+const thumbPath = selectedCover && `thumbs/${selectedCover.replace(/^\//, '')}`;
+const thumb = thumbPath && `/public/${thumbPath}.400.webp` in thumbnails
+  ? encodeURI(base + thumbPath)
+  : undefined;
 const coverUrl = selectedCover
   ? /^https?:\/\//.test(selectedCover) ? selectedCover : `${base}${selectedCover.replace(/^\//, '')}`
   : undefined;
@@ -22,7 +28,10 @@ const periodLabel = `${monthYear.format(startDate)} — ${endDate ? monthYear.fo
   <a class={`project-visual accent-${accent}`} href={`${base}projects/${project.id}/`} aria-label={`Lihat ${title}`}>
     <span class="project-number">{String(index).padStart(2, '0')}</span>
     {coverUrl ? (
-      <img class="project-cover" src={coverUrl} alt="" loading="lazy" />
+      <img class="project-cover" src={thumb ? `${thumb}.400.webp` : coverUrl}
+        srcset={thumb && `${thumb}.400.webp 400w, ${thumb}.800.webp 800w`}
+        sizes={thumb && '(max-width: 600px) 100vw, (max-width: 900px) 50vw, (max-width: 1200px) 33vw, 375px'}
+        width="400" height="300" alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />
     ) : (
       <div class="visual-window" aria-hidden="true">
         <span></span><span></span><span></span>

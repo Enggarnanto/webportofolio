@@ -30,12 +30,17 @@
 .profile-actions { display: flex; align-items: center; gap: 22px; margin-top: 24px; }
 .profile-actions a { font-size: 1.0625rem; }
 .profile-actions .text-link { border-radius: 6px; }
-.impact-section { border-block: 1px solid var(--line); padding-block: 24px; }
+.impact-section {
+  padding: clamp(20px, 3vw, 36px);
+  border-radius: 24px;
+  background: #1954b7;
+  color: white;
+}
 .impact-intro { display: block; }
 .impact-intro .kicker { display: none; }
 .impact-intro h2 { margin: 0 0 20px; font-size: 1.375rem; }
 .impact-grid article, .impact-grid article:first-child {
-  padding: 0 12px; gap: 2px; background: transparent; color: var(--ink);
+  padding: 0 12px; gap: 2px; background: transparent; color: inherit;
   border-radius: 0; border-left: 2px solid #a9c7ed;
 }
 .project-showcase .project-card { border-radius: 8px; }
@@ -202,3 +207,15 @@
 }
 .experience-list article p, .experience-list article h3 { margin: 0; }
 .experience-list article h3 { margin-top: 6px; }
+.about-grid > .about-label {
+  align-self: start;
+  margin: 0;
+  color: var(--muted);
+}
+#about-title {
+  max-width: 24ch;
+  margin: 0 0 1.5rem;
+  font-size: clamp(2rem, 3.8vw, 3.5rem);
+  line-height: 1.08;
+  text-wrap: balance;
+}

@@ -24,7 +24,7 @@ const categories = ['Semua', ...new Set(projects.map(({ data }) => data.category
     </div>
 
     <div class="project-grid archive-grid" id="project-list">
-      {projects.map((project, index) => <ProjectCard project={project} index={index + 1} />)}
+      {projects.map((project, index) => <ProjectCard project={project} index={index + 1} eager={index < 3} />)}
     </div>
     <p class="empty-state" hidden>Tidak ada project dalam kategori ini.</p>
   </section>

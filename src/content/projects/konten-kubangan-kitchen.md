@@ -43,8 +43,18 @@ Mengelola produksi konten video secara end-to-end, mulai dari perencanaan hingga
 
 ## Dampak
 
-- Menjangkau **55.973 pengguna**, meningkat **300%**.
-- Menghasilkan **50.941 penayangan**, meningkat **317%**.
+<figure class="growth-chart">
+  <figcaption>Performa konten Kubangan Kitchen</figcaption>
+  <p>Angka di samping nama metrik menunjukkan total yang tercatat. Panjang batang menunjukkan persentase kenaikan pada skala 0–500%.</p>
+  <dl>
+    <dt>Tayangan video · <strong>55.973</strong></dt>
+    <dd><meter min="0" max="500" value="300.15" aria-label="Kenaikan tayangan video"></meter><strong>+300,15%</strong></dd>
+    <dt>Penonton yang dijangkau · <strong>50.941</strong></dt>
+    <dd><meter min="0" max="500" value="317.48" aria-label="Kenaikan penonton yang dijangkau"></meter><strong>+317,48%</strong></dd>
+    <dt>Tayangan profil · <strong>601</strong></dt>
+    <dd><meter min="0" max="500" value="472.38" aria-label="Kenaikan tayangan profil"></meter><strong>+472,38%</strong></dd>
+  </dl>
+</figure>
 
 ## Kontribusi
 
