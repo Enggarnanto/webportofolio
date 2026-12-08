@@ -65,6 +65,32 @@ const completeGallery = generatedGallery.length > 0 ? generatedGallery : gallery
           </header>
         )}
 
+        {isMetaAds && (
+          <section class="performance-charts" aria-labelledby="chart-title">
+            <p class="kicker">Perbandingan tahunan</p>
+            <h2 id="chart-title">Dari anggaran ke <em>hasil.</em></h2>
+            <p class="chart-note">Seluruh nilai dalam juta rupiah. Setiap grafik memakai skalanya sendiri agar perubahan tiap metrik terbaca.</p>
+            <div class="chart-legend"><span>● 2025</span><span>● 2026</span></div>
+            <div class="chart-grid">
+              {[
+                { title: 'Anggaran iklan', values: [15.38, 32.85], labels: ['15,38', '32,85'], change: '+113,6%', max: 40 },
+                { title: 'Pendapatan registrasi', values: [92.30, 114.21], labels: ['92,30', '114,21'], change: '+23,7%', max: 140 },
+                { title: 'Total sales value', values: [525.80, 554.30], labels: ['525,80', '554,30'], change: '+5,4%', max: 650 },
+              ].map((metric) => (
+                <figure class="performance-chart">
+                  <figcaption><h3>{metric.title}</h3><span>{metric.change} YoY</span></figcaption>
+                  <div class="chart-bars" role="img" aria-label={`${metric.title}: 2025 Rp ${metric.labels[0]} juta; 2026 Rp ${metric.labels[1]} juta`}>
+                    {metric.values.map((value, index) => (
+                      <div class="chart-column"><strong>{metric.labels[index]}</strong><div class:list={['chart-bar', { 'chart-bar-current': index === 1 }]} style={`height: ${value / metric.max * 180}px`}></div><small>{2025 + index}</small></div>
+                    ))}
+                  </div>
+                  <p>Rp juta · skala 0–{metric.max}</p>
+                </figure>
+              ))}
+            </div>
+            <p class="chart-note">Sumber: rekap agregat 2025–2026 yang diberikan pemilik portofolio. Persentase dihitung dari angka tahunan yang ditampilkan.</p>
+          </section>
+        )}
         <div id={isMetaAds ? 'case-study' : undefined} class="detail-body">
           <div class="prose"><Content /></div>
           <aside class="detail-links">
