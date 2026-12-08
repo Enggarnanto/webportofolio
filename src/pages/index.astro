@@ -24,6 +24,17 @@ const projects = homeFeed.flatMap((item) => {
   const project = projectById.get(item.id);
   return project ? [{ project, cover: item.cover }] : [];
 });
+const professionalTools = [
+  { name: 'Canva', level: 'Ahli', key: 'canva' },
+  { name: 'Adobe Illustrator', level: 'Ahli', key: 'ai' },
+  { name: 'Photoshop', level: 'Ahli', key: 'ps' },
+  { name: 'CapCut', level: 'Ahli', key: 'capcut' },
+  { name: 'Premiere Pro', level: 'Menengah', key: 'pr' },
+  { name: 'Desain digital & cetak', level: 'Mahir', key: 'design' },
+  { name: 'Fotografi', level: 'Menengah', key: 'photo' },
+  { name: 'Videografi', level: 'Menengah', key: 'video' },
+  { name: 'Microsoft Office', level: 'Mahir', key: 'office' },
+] as const;
 ---
 
 <BaseLayout>
@@ -133,15 +144,11 @@ const projects = homeFeed.flatMap((item) => {
         <article><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16 M4 17h16 M9 4v6 M15 14v6" /></svg></span><h3>Creative Tools</h3><p>Premiere Pro, CapCut, fotografi, dan Microsoft Office.</p><b>↗</b></article>
       </div>
       <div class="tool-list" aria-label="Perangkat dan tingkat keahlian">
-        <span>Canva <b>Ahli</b></span>
-        <span>Adobe Illustrator <b>Ahli</b></span>
-        <span>Photoshop <b>Ahli</b></span>
-        <span>CapCut <b>Ahli</b></span>
-        <span>Premiere Pro <b>Menengah</b></span>
-        <span>Desain digital & cetak <b>Mahir</b></span>
-        <span>Fotografi <b>Menengah</b></span>
-        <span>Videografi <b>Menengah</b></span>
-        <span>Microsoft Office <b>Mahir</b></span>
+        {professionalTools.map((tool) => (
+          <span data-tool={tool.key} data-level={tool.level.toLowerCase()}>
+            {tool.name} <b>{tool.level}</b>
+          </span>
+        ))}
       </div>
     </div>
   </section>

@@ -240,3 +240,62 @@
 .tag-list li[data-skill-tone="violet"] { --pill-bg: #efe8ff; --pill-fg: #5a33b3; --pill-border: #d5c5fc; }
 .tag-list li[data-skill-tone="magenta"] { --pill-bg: #f8e8fc; --pill-fg: #83249e; --pill-border: #e3bef0; }
 .tag-list li[data-skill-tone="indigo"] { --pill-bg: #eaedff; --pill-fg: #3844b8; --pill-border: #c5ccfc; }
+
+.tool-list {
+  margin-top: 22px;
+  gap: 10px;
+}
+.tool-list > span {
+  --tool-color: #1859bd;
+  --tool-ring: #e7f1ff;
+  --tool-border: #c7dafc;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  color: var(--ink);
+  border: 1px solid #dfe6f0;
+  border-radius: 999px;
+  padding: 6px 8px 6px 12px;
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(16, 31, 64, 0.06);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.tool-list > span::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--tool-color);
+  box-shadow: 0 0 0 3px var(--tool-ring);
+}
+.tool-list > span:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(16, 31, 64, 0.11);
+  border-color: var(--tool-border);
+}
+.tool-list > span[data-tool="canva"] { --tool-color: linear-gradient(135deg, #008898, #6846b9); --tool-ring: #e0f5f7; --tool-border: #a7dfe6; }
+.tool-list > span[data-tool="ai"] { --tool-color: #e67e00; --tool-ring: #fff0db; --tool-border: #f5cd96; }
+.tool-list > span[data-tool="ps"] { --tool-color: #0b84d8; --tool-ring: #e0f3ff; --tool-border: #aedcff; }
+.tool-list > span[data-tool="capcut"] { --tool-color: #191919; --tool-ring: #eaedf2; --tool-border: #c6cdd8; }
+.tool-list > span[data-tool="pr"] { --tool-color: #6841b5; --tool-ring: #efe8ff; --tool-border: #d2c1fa; }
+.tool-list > span[data-tool="design"] { --tool-color: #08745e; --tool-ring: #dcf6ee; --tool-border: #aee4d3; }
+.tool-list > span[data-tool="photo"] { --tool-color: #c2590e; --tool-ring: #ffefe2; --tool-border: #f5cca8; }
+.tool-list > span[data-tool="video"] { --tool-color: #5b38b5; --tool-ring: #efe8ff; --tool-border: #d2c1fa; }
+.tool-list > span[data-tool="office"] { --tool-color: #c2410c; --tool-ring: #ffeae2; --tool-border: #f7c3ae; }
+.tool-list b {
+  margin-left: 2px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.tool-list > span[data-level="ahli"] b { background: #ddf6ed; color: #076d57; }
+.tool-list > span[data-level="mahir"] b { background: #e7f0ff; color: #1450b8; }
+.tool-list > span[data-level="menengah"] b { background: #fff0db; color: #94420a; }
+@media (prefers-reduced-motion: reduce) {
+  .tool-list > span { transition: none; }
+  .tool-list > span:hover { transform: none; }
+}
