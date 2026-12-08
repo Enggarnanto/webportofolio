@@ -37,6 +37,9 @@ const professionalTools = [
 ] as const;
 
 const clients = [
+  { slug: 'flashscore', name: 'Flashscore' },
+  { slug: 'blueprint', name: 'Blueprint' },
+  { slug: 'hikvision', name: 'Hikvision' },
   { slug: 'asus', name: 'ASUS' },
   { slug: 'fantech', name: 'Fantech' },
   { slug: 'latis-supercamp', name: 'Latis Supercamp' },
@@ -156,21 +159,6 @@ const clients = [
     </div>
   </section>
 
-  <section class="clients-section section" aria-labelledby="clients-title">
-    <div class="shell">
-      <header class="clients-heading">
-        <p class="kicker">Brand &amp; partner</p>
-        <h2 id="clients-title">Our Client</h2>
-      </header>
-      <ul class="client-grid">
-        {clients.map((client) => (
-          <li>
-            <img src={`${base}images/clients/${client.slug}.webp`} alt={client.name} loading="lazy" decoding="async" />
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
 
   <section class="experience-section">
     <div class="shell">
@@ -265,6 +253,22 @@ const clients = [
         <article><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 8-8 10-8-10z M12 3v8 M10 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0" /></svg></span><h3>Visual Production</h3><p>Canva, Photoshop, Illustrator, serta desain digital dan cetak.</p><b>↗</b></article>
         <article><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16 M4 17h16 M9 4v6 M15 14v6" /></svg></span><h3>Creative Tools</h3><p>Premiere Pro, CapCut, fotografi, dan Microsoft Office.</p><b>↗</b></article>
       </div>
+    </div>
+  </section>
+
+  <section id="our-client" class="clients-section section" aria-labelledby="clients-title">
+    <div class="shell">
+      <header class="clients-heading">
+        <h2 id="clients-title">Our Client</h2>
+        <p>Brand yang menggunakan layanan SEO saya untuk publikasi dan penempatan konten.</p>
+      </header>
+      <ul class="client-grid">
+        {clients.map((client) => (
+          <li>
+            <img src={`${base}images/clients/${client.slug}.webp`} alt={client.name} loading="lazy" decoding="async" />
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 

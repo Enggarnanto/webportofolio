@@ -363,6 +363,19 @@ a.tools-card:hover, .service-pills a:hover {
 .tools-invite { border-top: 1px solid var(--line); }
 
 .clients-heading { margin-bottom: 28px; }
+.site-header nav { flex-wrap: wrap; }
+.tag-list li[data-skill-tone="growth"] { --pill-bg: #d7f7e5; --pill-fg: #12533a; --pill-border: #9cdab8; }
+.tag-list li[data-skill-tone="creative"] { --pill-bg: #efe2ff; --pill-fg: #612b91; --pill-border: #d5b6f1; }
+.tag-list li[data-skill-tone="social"] { --pill-bg: #fff0d5; --pill-fg: #784005; --pill-border: #efcd90; }
+@media (prefers-reduced-motion: no-preference) {
+  .client-grid img { animation: client-float 4s ease-in-out infinite alternate; }
+  .client-grid li:nth-child(even) img { animation-delay: -2s; }
+  .client-grid:hover img { animation-play-state: paused; }
+}
+@keyframes client-float {
+  from { transform: translateY(2px); }
+  to { transform: translateY(-3px); }
+}
 .client-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
