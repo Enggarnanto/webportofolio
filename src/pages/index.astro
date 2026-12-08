@@ -262,20 +262,16 @@ const clients = [
         <h2 id="clients-title">Our Client</h2>
         <p>Brand yang menggunakan layanan SEO saya untuk publikasi dan penempatan konten.</p>
       </header>
-      <div class="client-lanes">
-        <input id="pause-logos" type="checkbox" />
-        <label for="pause-logos">Jeda animasi logo</label>
+      <div class="client-wall" role="region" tabindex="0" aria-label="Logo klien SEO">
         {[0, 1, 2].map((row) => (
-          <div class="client-lane">
-            <div class="client-belt">
-              {[false, true].map((copy) => (
-                <ul class="client-grid" aria-hidden={copy || undefined}>
-                  {clients.filter((_, index) => index % 3 === row).map((client) => (
-                    <li><img src={`${base}images/clients/${client.slug}.webp`} alt={copy ? '' : client.name} loading="lazy" decoding="async" /></li>
-                  ))}
-                </ul>
-              ))}
-            </div>
+          <div class="client-track">
+          {[false, true].map((copy) => <ul class="client-grid" aria-hidden={copy || undefined}>
+            {clients.filter((_, index) => index % 3 === row).map((client) => (
+              <li style={`--delay: ${row * 90}ms`}>
+                <img src={`${base}images/clients/${client.slug}.webp`} alt={client.name} loading="lazy" decoding="async" />
+              </li>
+            ))}
+          </ul>)}
           </div>
         ))}
       </div>
@@ -327,3 +323,17 @@ const clients = [
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('entered');
+          observer.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.client-wall li').forEach((logo) => observer.observe(logo));
+  }
+</script>

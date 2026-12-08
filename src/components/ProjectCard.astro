@@ -23,48 +23,6 @@ const coverUrl = selectedCover
 const monthYear = new Intl.DateTimeFormat('id-ID', { month: 'short', year: 'numeric' });
 const periodLabel = `${monthYear.format(startDate)} — ${endDate ? monthYear.format(endDate) : 'Sekarang'}`;
 
-const skillToneMap: Record<string, string> = {
-  'meta ads': 'core',
-  'content strategy': 'core',
-  'website seo': 'core',
-  'adobe photoshop': 'core',
-  'brand24': 'core',
-  'campaign scaling': 'growth',
-  'seo writing': 'growth',
-  'content research': 'growth',
-  'content writing': 'growth',
-  'adobe illustrator': 'growth',
-  'tiktok': 'growth',
-  'performance analysis': 'creative',
-  'videography': 'creative',
-  'video production': 'creative',
-  'video editing': 'creative',
-  'content design': 'creative',
-  'graphic design': 'creative',
-  'layout design': 'creative',
-  'lead generation': 'social',
-  'instagram': 'social',
-  'photography': 'social',
-  'blogging': 'social',
-  'copywriting': 'social',
-  'short-form video': 'social',
-  'illustration': 'social',
-  'social media design': 'social',
-  'press release': 'social',
-  'pengoperasian kamera': 'social',
-};
-
-const fallbackTones = ['core', 'growth', 'creative', 'social'] as const;
-
-function getSkillTone(skill: string): string {
-  const normalized = skill.trim().toLowerCase();
-  if (normalized in skillToneMap) return skillToneMap[normalized];
-  let hash = 0;
-  for (const char of normalized) {
-    hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
-  }
-  return fallbackTones[hash % fallbackTones.length];
-}
 ---
 
 <article class="project-card" data-category={category}>
@@ -93,7 +51,7 @@ function getSkillTone(skill: string): string {
     <h3><a href={`${base}projects/${project.id}/`}>{title}</a></h3>
     <p>{description}</p>
     <ul class="tag-list" aria-label="Teknologi">
-      {technologies.map((technology) => <li data-skill-tone={getSkillTone(technology)}>{technology}</li>)}
+      {technologies.map((technology) => <li>{technology}</li>)}
     </ul>
   </div>
 </article>
