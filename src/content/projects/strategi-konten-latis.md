@@ -1,12 +1,12 @@
 ---
-title: "Social Media Officer — Latiseducation"
+title: "Digital Marketing Officer — Latiseducation"
 description: "Strategi dan produksi konten Instagram serta TikTok yang mendorong pertumbuhan jangkauan, engagement, dan views."
 startDate: 2024-08-01
 category: "Social Media"
 technologies: ["Content Strategy", "Instagram", "TikTok", "Photography", "Videography"]
 featured: true
 status: "Berjalan"
-role: "Social Media Officer"
+role: "Digital Marketing Officer"
 accent: "lime"
 cover: "/images/projects/latiseducation/Kolase 1.png"
 galleryFolder: "/images/projects/latiseducation"
