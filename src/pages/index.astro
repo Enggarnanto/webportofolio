@@ -61,6 +61,52 @@ const professionalTools = [
     </div>
   </section>
 
+  <section class="tool-marquee shell" aria-label="Perangkat dan tingkat keahlian">
+    <div class="tool-track">
+      <div class="tool-list">
+        {professionalTools.map((tool) => (
+          <span data-tool={tool.key} data-level={tool.level.toLowerCase()}>
+            {tool.name} <b>{tool.level}</b>
+          </span>
+        ))}
+      </div>
+      <div class="tool-list" aria-hidden="true">
+        {professionalTools.map((tool) => (
+          <span data-tool={tool.key} data-level={tool.level.toLowerCase()}>
+            {tool.name} <b>{tool.level}</b>
+          </span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="service-invite">
+    <div class="shell service-invite-inner">
+      <div>
+        <p class="kicker">Lagi mau tumbuhin brand?</p>
+        <h2>Service</h2>
+      </div>
+      <div class="service-offer">
+        <div class="service-pills">
+          <a href="#contact"><PlatformIcon name="meta" /><span><b>Meta Ads</b><small>Iklan Facebook & Instagram</small></span></a>
+          <a href="#contact"><PlatformIcon name="google" /><span><b>Google Ads</b><small>Campaign berbasis pencarian</small></span></a>
+          <a href="#contact"><span class="seo-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 15l6 6 M17 10a7 7 0 1 1-14 0a7 7 0 1 1 14 0" /></svg></span><span><b>SEO Content Placement</b><small>Artikel dan publikasi digital</small></span></a>
+        </div>
+        <div class="software-strip" aria-label="Software yang dikuasai">
+          <p>Software yang aku pakai</p>
+          <div>
+            <span><i class="software-canva">Ca</i>Canva</span>
+            <span><i class="software-ai">Ai</i>Illustrator</span>
+            <span><i class="software-ps">Ps</i>Photoshop</span>
+            <span><i class="software-pr">Pr</i>Premiere Pro</span>
+            <span><i class="software-capcut">CC</i>CapCut</span>
+            <span><i class="software-office">365</i>Microsoft Office</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="projects" class="project-showcase section">
     <div class="shell">
       <header class="section-heading">
@@ -107,6 +153,35 @@ const professionalTools = [
     </div>
   </section>
 
+  <section class="tools-invite" aria-labelledby="tools-title">
+    <div class="shell tools-invite-inner">
+      <div class="tools-intro">
+        <p class="kicker">Tools untuk WordPress</p>
+        <h2 id="tools-title">Produk WordPress</h2>
+      </div>
+      <div class="tools-cards">
+        <article class="tools-card tools-card-soon">
+          <span class="tools-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h8l2 2h8v13H3z M7 11h10 M7 15h7" /></svg></span>
+          <div>
+            <p class="tools-label">Katalog produk</p>
+            <h3>Price Catalogs</h3>
+            <p>Bikin dan tampilkan katalog harga dengan lebih praktis di WordPress.</p>
+          </div>
+          <span class="tools-status">Landing segera hadir</span>
+        </article>
+        <a class="tools-card" href="https://www.mtalkblog.com/p/utm-traffic-recorder-dokumentasi.html" target="_blank" rel="noreferrer">
+          <span class="tools-icon tools-icon-blue" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18 M5 15l5-5 4 2 6-7 M15 5h5v5" /></svg></span>
+          <div>
+            <p class="tools-label">Pencatat traffic</p>
+            <h3>Leads Tracker — UTM Tracker</h3>
+            <p>Rekam sumber traffic dan parameter UTM langsung dari website WordPress.</p>
+          </div>
+          <span class="tools-link">Lihat dokumentasi ↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <section id="about" class="about-section" aria-labelledby="about-title">
     <div class="shell about-grid">
       <p class="about-label kicker">Tentang aku</p>
@@ -140,69 +215,6 @@ const professionalTools = [
         <article><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h12v11H3z M15 11l6-4v12l-6-4" /></svg></span><h3>Video Production</h3><p>Riset, copywriting, videografi, dan editing short-form.</p><b>↗</b></article>
         <article><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 8-8 10-8-10z M12 3v8 M10 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0" /></svg></span><h3>Visual Production</h3><p>Canva, Photoshop, Illustrator, serta desain digital dan cetak.</p><b>↗</b></article>
         <article><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16 M4 17h16 M9 4v6 M15 14v6" /></svg></span><h3>Creative Tools</h3><p>Premiere Pro, CapCut, fotografi, dan Microsoft Office.</p><b>↗</b></article>
-      </div>
-      <div class="tool-list" aria-label="Perangkat dan tingkat keahlian">
-        {professionalTools.map((tool) => (
-          <span data-tool={tool.key} data-level={tool.level.toLowerCase()}>
-            {tool.name} <b>{tool.level}</b>
-          </span>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="service-invite">
-    <div class="shell service-invite-inner">
-      <div>
-        <p class="kicker">Lagi mau tumbuhin brand?</p>
-        <h2>Kanal pemasaran</h2>
-      </div>
-      <div class="service-offer">
-        <div class="service-pills">
-          <a href="#contact"><PlatformIcon name="meta" /><span><b>Meta Ads</b><small>Iklan Facebook & Instagram</small></span></a>
-          <a href="#contact"><PlatformIcon name="google" /><span><b>Google Ads</b><small>Campaign berbasis pencarian</small></span></a>
-          <a href="#contact"><span class="seo-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 15l6 6 M17 10a7 7 0 1 1-14 0a7 7 0 1 1 14 0" /></svg></span><span><b>SEO Content Placement</b><small>Artikel dan publikasi digital</small></span></a>
-        </div>
-        <div class="software-strip" aria-label="Software yang dikuasai">
-          <p>Software yang aku pakai</p>
-          <div>
-            <span><i class="software-canva">Ca</i>Canva</span>
-            <span><i class="software-ai">Ai</i>Illustrator</span>
-            <span><i class="software-ps">Ps</i>Photoshop</span>
-            <span><i class="software-pr">Pr</i>Premiere Pro</span>
-            <span><i class="software-capcut">CC</i>CapCut</span>
-            <span><i class="software-office">365</i>Microsoft Office</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="tools-invite" aria-labelledby="tools-title">
-    <div class="shell tools-invite-inner">
-      <div class="tools-intro">
-        <p class="kicker">Tools untuk WordPress</p>
-        <h2 id="tools-title">Produk WordPress</h2>
-      </div>
-      <div class="tools-cards">
-        <article class="tools-card tools-card-soon">
-          <span class="tools-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h8l2 2h8v13H3z M7 11h10 M7 15h7" /></svg></span>
-          <div>
-            <p class="tools-label">Katalog produk</p>
-            <h3>Price Catalogs</h3>
-            <p>Bikin dan tampilkan katalog harga dengan lebih praktis di WordPress.</p>
-          </div>
-          <span class="tools-status">Landing segera hadir</span>
-        </article>
-        <a class="tools-card" href="https://www.mtalkblog.com/p/utm-traffic-recorder-dokumentasi.html" target="_blank" rel="noreferrer">
-          <span class="tools-icon tools-icon-blue" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18 M5 15l5-5 4 2 6-7 M15 5h5v5" /></svg></span>
-          <div>
-            <p class="tools-label">Pencatat traffic</p>
-            <h3>Leads Tracker — UTM Tracker</h3>
-            <p>Rekam sumber traffic dan parameter UTM langsung dari website WordPress.</p>
-          </div>
-          <span class="tools-link">Lihat dokumentasi ↗</span>
-        </a>
       </div>
     </div>
   </section>

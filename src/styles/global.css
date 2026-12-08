@@ -290,11 +290,32 @@ a.tools-card:hover, .service-pills a:hover {
 .tag-list li[data-skill-tone="creative"] { --pill-bg: #eef0fc; --pill-fg: #4246a3; --pill-border: #d5d9f8; }
 .tag-list li[data-skill-tone="social"] { --pill-bg: #f1f4f9; --pill-fg: #364459; --pill-border: #d8e0ec; }
 
-.tool-list {
+.tool-marquee {
+  overflow: hidden;
   margin-top: 22px;
-  gap: 10px;
+  padding-block: 6px 10px;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+}
+.tool-track {
+  display: flex;
+  width: max-content;
+  animation: tool-marquee 30s linear infinite;
+}
+.tool-marquee:hover .tool-track {
+  animation-play-state: paused;
+}
+@keyframes tool-marquee {
+  to { transform: translateX(-50%); }
+}
+.tool-list {
+  flex-wrap: nowrap;
+  gap: 12px;
+  padding-right: 12px;
 }
 .tool-list > span {
+  flex: none;
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -339,6 +360,7 @@ a.tools-card:hover, .service-pills a:hover {
   color: var(--muted);
 }
 .service-invite h2, .tools-intro h2, .future-heading h2 { margin: 0; }
+.tools-invite { border-top: 1px solid var(--line); }
 .text-link, .cv-link, .meta-hero-cta {
   border-radius: var(--radius-pill);
   font-weight: 600;
@@ -476,6 +498,21 @@ a.tools-card:hover, .service-pills a:hover {
 .project-media-panel[open] > summary i { transform: rotate(45deg); }
 
 @media (prefers-reduced-motion: reduce) {
+  .tool-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .tool-track {
+    width: auto;
+    animation: none;
+  }
+  .tool-track > [aria-hidden="true"] {
+    display: none;
+  }
+  .tool-list {
+    flex-wrap: wrap;
+    padding-right: 0;
+  }
   .tool-list > span,
   .project-card,
   a.tools-card,
