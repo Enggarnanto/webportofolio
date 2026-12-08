@@ -8,6 +8,7 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
 const projectEntries = await getCollection('projects');
 const projectById = new Map(projectEntries.map((project) => [project.id, project]));
 const homeFeed = [
+  { id: 'meta-ads-scaling-2025-2026', cover: '' },
   { id: 'strategi-konten-latis', cover: 'images/projects/latiseducation/14.webp' },
   { id: 'mtalkblog-seo-content', cover: 'images/projects/mtalk-whatsapp.webp' },
   { id: 'social-media-caca-mata', cover: 'images/projects/caca-mata/01.webp' },
@@ -107,6 +108,38 @@ const projects = homeFeed.flatMap((item) => {
       <article><strong>+140%</strong><span>Engagement Instagram</span></article>
       <article><strong>+1.300%</strong><span>Views TikTok</span></article>
       <article><strong>+2.430%</strong><span>Jangkauan TikTok</span></article>
+    </div>
+  </section>
+
+  <section class="future-section" aria-labelledby="future-title">
+    <div class="shell">
+      <header class="future-heading">
+        <div>
+          <p class="kicker">Target ke depan</p>
+          <h2 id="future-title">Hal yang ingin<br /><em>aku pelajari.</em></h2>
+        </div>
+        <p class="future-description">Memperluas kemampuan dari produksi konten ke strategi pertumbuhan yang lebih terukur dan berorientasi pada hasil.</p>
+      </header>
+      <div class="future-grid">
+        <article class="future-card">
+          <span class="future-icon" aria-hidden="true">↗</span>
+          <h3>Data &amp; Attribution</h3>
+          <p>Server-side tracking, cohort analysis, dan dashboard eksekutif real-time.</p>
+          <ul class="future-tags"><li>GA4 &amp; GTM</li><li>Looker Studio</li><li>SQL / BigQuery</li></ul>
+        </article>
+        <article class="future-card">
+          <span class="future-icon" aria-hidden="true">⌘</span>
+          <h3>CRM &amp; Retention</h3>
+          <p>Segmentasi RFM, automated lifecycle flow, dan peningkatan Customer Lifetime Value.</p>
+          <ul class="future-tags"><li>Klaviyo</li><li>HubSpot</li><li>Braze</li></ul>
+        </article>
+        <article class="future-card">
+          <span class="future-icon" aria-hidden="true">△</span>
+          <h3>CRO &amp; Experimentation</h3>
+          <p>Hipotesis A/B testing landing page, copywriting konversi, dan audit UX checkout.</p>
+          <ul class="future-tags"><li>VWO</li><li>Hotjar</li><li>PostHog</li></ul>
+        </article>
+      </div>
     </div>
   </section>
 
