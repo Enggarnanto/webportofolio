@@ -26,11 +26,18 @@ const generatedGallery = galleryFolder
     }))
   : [];
 const completeGallery = generatedGallery.length > 0 ? generatedGallery : gallery;
+const previewFiles = import.meta.glob('/public/previews/*/*.webp');
+const previewDir = `/previews/${project.id}`;
+const hasStrip = `/public${previewDir}/strip.webp` in previewFiles;
 ---
 
 <BaseLayout title={`${title} — Galih Enggarnanto`} description={description}>
   <article class:list={{ 'project-detail': true, shell: !isMetaAds, 'meta-ads-detail': isMetaAds }}>
     <a class="back-link" href={`${base}projects/`}>← Balik ke semua project</a>
+    {hasStrip && <div class="work-strip" aria-hidden="true"
+      style={`--strip: url("${assetUrl(previewDir + '/strip.webp')}"); --period: ${Math.min(6, completeGallery.length) * 126}px`}>
+      <div></div>
+    </div>}
     <div class="detail-layout">
       <div class="detail-copy">
         {isMetaAds ? (
@@ -114,7 +121,11 @@ const completeGallery = generatedGallery.length > 0 ? generatedGallery : gallery
               <div class="gallery-grid">
                 {completeGallery.map((item, index) => (
                   <figure class:list={{ wide: index % 5 === 0 }}>
-                    <img src={assetUrl(item.image)} alt={item.alt} loading="lazy" />
+                    <a href={assetUrl(item.image)}>
+                      <img src={assetUrl(`/public${previewDir}/${index + 1}.webp` in previewFiles
+                        ? `${previewDir}/${index + 1}.webp` : item.image)}
+                        width="192" height="128" alt={item.alt} loading="lazy" decoding="async" />
+                    </a>
                     {item.caption && <figcaption>{item.caption}</figcaption>}
                   </figure>
                 ))}
