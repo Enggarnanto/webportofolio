@@ -22,10 +22,19 @@ Pekerjaan juga mencakup dokumentasi kegiatan Supercamp melalui fotografi dan vid
 
 ## Dampak
 
-- Meningkatkan jangkauan konten Instagram sebesar **250%**.
-- Meningkatkan engagement Instagram sebesar **140%**.
-- Mendorong pertumbuhan views TikTok sebesar **1.300%**.
-- Meningkatkan jangkauan TikTok sebesar **2.430%**.
+<figure class="growth-chart">
+  <figcaption>Pertumbuhan metrik Instagram dan TikTok</figcaption>
+  <dl>
+    <dt>Jangkauan Instagram</dt>
+    <dd><meter min="0" max="2430" value="250" aria-label="Pertumbuhan jangkauan Instagram, 250 persen"></meter><strong>+250%</strong></dd>
+    <dt>Engagement Instagram</dt>
+    <dd><meter min="0" max="2430" value="140" aria-label="Pertumbuhan engagement Instagram, 140 persen"></meter><strong>+140%</strong></dd>
+    <dt>Views TikTok</dt>
+    <dd><meter min="0" max="2430" value="1300" aria-label="Pertumbuhan views TikTok, 1.300 persen"></meter><strong>+1.300%</strong></dd>
+    <dt>Jangkauan TikTok</dt>
+    <dd><meter min="0" max="2430" value="2430" aria-label="Pertumbuhan jangkauan TikTok, 2.430 persen"></meter><strong>+2.430%</strong></dd>
+  </dl>
+</figure>
 
 ## Kontribusi
 

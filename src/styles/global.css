@@ -153,6 +153,50 @@
 }
 @keyframes gallery-drift { to { transform: translateX(calc(-1 * var(--period))); } }
 .work-strip:hover > div { animation-play-state: paused; }
+.growth-chart {
+  background: white;
+  border-radius: 16px;
+  padding: clamp(16px, 3vw, 28px);
+}
+.growth-chart figcaption { font-weight: 700; }
+.growth-chart dt { margin-top: 16px; }
+.growth-chart dd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5rem;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.growth-chart meter { width: 100%; height: 20px; }
+.growth-chart meter::-webkit-meter-bar { background: #eaf0f7; border: 0; }
+.growth-chart meter::-webkit-meter-optimum-value { background: #2464ce; }
+.growth-chart meter::-moz-meter-bar { background: #2464ce; }
+.ads-highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+  gap: 12px;
+}
+.ads-highlights article, .ads-comparison {
+  background: #f1f6ff;
+  border-radius: 14px;
+  padding: 18px;
+}
+.ads-highlights h3 { margin: 0 0 12px; font-size: 1rem; }
+.ads-highlights strong { color: #1859bd; font-size: clamp(1.6rem, 3vw, 2rem); }
+.ads-comparison figcaption { font-weight: 600; }
+.ads-row {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) 4rem;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.ads-row strong { text-align: right; }
+.ads-track { background: #e1e8f3; border-radius: 4px; }
+.ads-track i { display: block; height: 12px; border-radius: 4px; background: #728bad; }
+.ads-row:last-child .ads-track i { background: #2464ce; }
 @media (prefers-reduced-motion: reduce) {
   .work-strip > div { animation: none; }
 }

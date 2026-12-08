@@ -11,41 +11,43 @@ role: "Meta Ads Performance Specialist"
 accent: "orange"
 ---
 
-## Ringkasan performa
+## Ringkasan proyek
 
-Mengelola dan melakukan scaling anggaran Meta Ads untuk program pendidikan selama 2025–2026. Kampanye dikembangkan dari fokus program Eksklusif pada 2025 menjadi dua lini produk, Eksklusif dan Reguler, pada 2026.
+Selama Januari 2025–Desember 2026 (24 bulan operasional), saya mengelola kampanye Meta Ads untuk mengakuisisi siswa program Eksklusif dan Reguler. Kampanye menggunakan model *self-liquidating funnel*: biaya pendaftaran siswa menutup biaya iklan sebelum pembayaran program utama.
 
-| Metrik | 2025 | 2026 | Akumulasi |
-| --- | ---: | ---: | ---: |
-| Total ad spend | Rp 15,38 juta | Rp 32,85 juta | **Rp 48,24 juta** |
-| Front-end revenue (registrasi) | Rp 92,30 juta | Rp 114,21 juta | **Rp 206,51 juta** |
-| Front-end gross profit | Rp 66,12 juta | Rp 81,36 juta | **Rp 147,47 juta** |
-| Front-end ROAS | 6,00x | 3,48x | **4,28x** |
-| Front-end ROI | 430% | 248% | **306%** |
-| Total sales value | Rp 525,80 juta | Rp 554,30 juta | **Rp 1,08 miliar** |
+## Angka utama
 
-## Scaling yang tetap profitabel
+<div class="ads-highlights">
+  <article><h3>Total sales value</h3><strong>Rp 1,08 miliar</strong><p>Akumulasi nilai penjualan program selama 2025–2026.</p></article>
+  <article><h3>Blended ROAS</h3><strong>22,4x</strong><p>Total nilai penjualan dibagi belanja iklan Rp 48,24 juta.</p></article>
+  <article><h3>Front-end ROAS</h3><strong>4,28x</strong><p>Pendapatan registrasi mencapai Rp 206,51 juta dengan laba kotor Rp 147,47 juta.</p></article>
+  <article><h3>Budget scaling</h3><strong>+113,5%</strong><p>Belanja iklan naik dari Rp 15,38 juta ke Rp 32,85 juta, dengan efisiensi 21,5% dari RAB.</p></article>
+</div>
 
-- Menaikkan ad spend sebesar **113,5%**, dari Rp 15,38 juta menjadi Rp 32,85 juta.
-- Menjaga front-end gross profit tetap tumbuh **23%** menjadi Rp 81,36 juta.
-- Memperluas kampanye ke kategori Reguler pada 2026 dengan alokasi spend Rp 10,45 juta.
-- Merealisasikan Rp 32,85 juta dari total RAB Rp 41,86 juta, menghasilkan efisiensi anggaran sekitar **Rp 9 juta atau 21,5%**.
+## Perbandingan dan strategi
 
-## Dampak bisnis
+<figure class="ads-comparison">
+  <figcaption>Performa tahunan dalam Rp juta · skala bersama 0–600</figcaption>
+  <div><h3>Belanja iklan</h3>
+    <div class="ads-row"><span>2025</span><span class="ads-track"><i style="width:2.5633333333333335%"></i></span><strong>15,38</strong></div>
+    <div class="ads-row"><span>2026</span><span class="ads-track"><i style="width:5.4750000000000005%"></i></span><strong>32,85</strong></div>
+  </div>
+  <div><h3>Pendapatan registrasi</h3>
+    <div class="ads-row"><span>2025</span><span class="ads-track"><i style="width:15.383333333333333%"></i></span><strong>92,30</strong></div>
+    <div class="ads-row"><span>2026</span><span class="ads-track"><i style="width:19.035%"></i></span><strong>114,21</strong></div>
+  </div>
+  <div><h3>Nilai penjualan</h3>
+    <div class="ads-row"><span>2025</span><span class="ads-track"><i style="width:87.63333333333333%"></i></span><strong>525,80</strong></div>
+    <div class="ads-row"><span>2026</span><span class="ads-track"><i style="width:92.38333333333333%"></i></span><strong>554,30</strong></div>
+  </div>
+</figure>
 
-Pendapatan registrasi sudah mampu membiayai akuisisinya sendiri sebelum memperhitungkan pembayaran program utama. Selama dua tahun, kampanye menghasilkan front-end revenue Rp 206,51 juta dengan blended front-end ROAS 4,28x.
+- **Validasi biaya akuisisi.** Pada 2026, biaya akuisisi rata-rata Rp 304 ribu per siswa sudah tertutup dari pembayaran registrasi.
+- **Ekspansi dan pelacakan.** Setelah fokus pada Eksklusif di 2025, saya menambahkan Reguler di 2026 dan menyeragamkan pencatatan CAC serta RAB per kategori.
+- **Momentum musiman.** Saya memanfaatkan bulan puncak untuk mendorong konversi. ROAS registrasi mencapai 11,07x pada Januari 2026 dan nilai penjualan mencapai Rp 123,45 juta pada Maret 2026.
 
-Kontribusi ke penjualan program utama mencapai **Rp 1,08 miliar**. Dengan total spend Rp 48,24 juta, true blended ROAS berdasarkan total sales value mencapai sekitar **22,4x**.
+## Evaluasi dan langkah optimasi
 
-Pada 2026, tercatat 108 siswa teregistrasi dengan rata-rata customer acquisition cost sekitar **Rp 304 ribu** per konversi.
-
-## Metrik puncak
-
-- **Januari 2026:** front-end ROAS mencapai 11,07x dengan profit Rp 15,9 juta dari spend Rp 1,58 juta.
-- **Maret 2026:** total sales value bulanan mencapai Rp 123,45 juta.
-
-## Peran dan pendekatan
-
-Menyusun pemantauan performa berdasarkan spend, registrasi, revenue, gross profit, ROAS, ROI, dan total sales value. Analisis tahunan digunakan untuk menentukan ruang scaling, menjaga efisiensi anggaran, serta mengevaluasi kontribusi iklan dari lead sampai penjualan akhir.
-
-> Data ditampilkan dalam bentuk agregat untuk menjaga kerahasiaan rincian anggaran dan operasional internal.
+1. **Menjaga margin saat menaikkan anggaran.** Untuk merespons penurunan ROAS Eksklusif dan tipisnya margin Reguler, rencana berikutnya adalah mengalokasikan 75–80% anggaran ke program bernilai tinggi dan memperketat batas kerugian harian.
+2. **Menyesuaikan penawaran kuartal III.** Pada Juli–September, rencananya belanja akuisisi audiens baru dikurangi 40–50% dan penawaran difokuskan pada program intensif jangka pendek.
+3. **Menghubungkan registrasi dengan pelunasan.** Lacak siswa per kelompok bulan registrasi hingga pembayaran akhir, lalu tinjau alokasi anggaran setiap minggu agar bisa ditambah saat performa menguat. Acuannya adalah ROAS 6,54x pada rekap Desember 2026.

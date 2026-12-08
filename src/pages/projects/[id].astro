@@ -1,6 +1,7 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import stripWidths from '../../data/strip-widths.json';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -35,27 +36,15 @@ const hasStrip = `/public${previewDir}/strip.webp` in previewFiles;
   <article class:list={{ 'project-detail': true, shell: !isMetaAds, 'meta-ads-detail': isMetaAds }}>
     <a class="back-link" href={`${base}projects/`}>← Balik ke semua project</a>
     {hasStrip && <div class="work-strip" aria-hidden="true"
-      style={`--strip: url("${assetUrl(previewDir + '/strip.webp')}"); --period: ${Math.min(6, completeGallery.length) * 144}px`}>
+      style={`--strip: url("${assetUrl(previewDir + '/strip.webp')}"); --period: ${stripWidths[project.id as keyof typeof stripWidths] * 112 / 168}px`}>
       <div></div>
     </div>}
     <div class="detail-layout">
       <div class="detail-copy">
         {isMetaAds ? (
-          <header class="meta-hero">
-            <div class="meta-hero-copy">
-              <p class="kicker">{category} · 2025—2026</p>
-              <h1>Scaling ads.<br /><em>Growing value.</em></h1>
-              <p class="detail-intro">{description}</p>
-              <a class="meta-hero-cta" href="#case-study">Lihat studi kasus <span>↓</span></a>
-            </div>
-            <div class="meta-hero-stage" aria-label="Ringkasan performa Meta Ads">
-              <div class="meta-orbit meta-orbit-one"></div>
-              <div class="meta-orbit meta-orbit-two"></div>
-              <div class="meta-hero-core"><strong>22.4<span>x</span></strong><small>True blended ROAS</small></div>
-              <div class="meta-float meta-float-left"><b>Rp 1,08 M</b><span>Total sales value</span></div>
-              <div class="meta-float meta-float-right"><b>+113,5%</b><span>Budget scaling</span></div>
-              <span class="meta-star" aria-hidden="true">✦</span>
-            </div>
+          <header>
+            <p class="kicker">{role} · Full-funnel campaign</p>
+            <h1>{title}</h1>
           </header>
         ) : (
           <header class="detail-header">
@@ -72,40 +61,14 @@ const hasStrip = `/public${previewDir}/strip.webp` in previewFiles;
           </header>
         )}
 
-        {isMetaAds && (
-          <section class="performance-charts" aria-labelledby="chart-title">
-            <p class="kicker">Perbandingan tahunan</p>
-            <h2 id="chart-title">Dari anggaran ke <em>hasil.</em></h2>
-            <p class="chart-note">Seluruh nilai dalam juta rupiah. Setiap grafik memakai skalanya sendiri agar perubahan tiap metrik terbaca.</p>
-            <div class="chart-legend"><span>● 2025</span><span>● 2026</span></div>
-            <div class="chart-grid">
-              {[
-                { title: 'Anggaran iklan', values: [15.38, 32.85], labels: ['15,38', '32,85'], change: '+113,6%', max: 40 },
-                { title: 'Pendapatan registrasi', values: [92.30, 114.21], labels: ['92,30', '114,21'], change: '+23,7%', max: 140 },
-                { title: 'Total sales value', values: [525.80, 554.30], labels: ['525,80', '554,30'], change: '+5,4%', max: 650 },
-              ].map((metric) => (
-                <figure class="performance-chart">
-                  <figcaption><h3>{metric.title}</h3><span>{metric.change} YoY</span></figcaption>
-                  <div class="chart-bars" role="img" aria-label={`${metric.title}: 2025 Rp ${metric.labels[0]} juta; 2026 Rp ${metric.labels[1]} juta`}>
-                    {metric.values.map((value, index) => (
-                      <div class="chart-column"><strong>{metric.labels[index]}</strong><div class:list={['chart-bar', { 'chart-bar-current': index === 1 }]} style={`height: ${value / metric.max * 180}px`}></div><small>{2025 + index}</small></div>
-                    ))}
-                  </div>
-                  <p>Rp juta · skala 0–{metric.max}</p>
-                </figure>
-              ))}
-            </div>
-            <p class="chart-note">Sumber: rekap agregat 2025–2026 yang diberikan pemilik portofolio. Persentase dihitung dari angka tahunan yang ditampilkan.</p>
-          </section>
-        )}
-        <div id={isMetaAds ? 'case-study' : undefined} class="detail-body">
+        <div class="detail-body">
           <div class="prose"><Content /></div>
-          <aside class="detail-links">
+          {!isMetaAds && <aside class="detail-links">
             <span>Kontribusi</span>
             <p>{role}</p>
             {demo && <a href={demo} target="_blank" rel="noreferrer">Live demo ↗</a>}
             {github && <a href={github} target="_blank" rel="noreferrer">Source code ↗</a>}
-          </aside>
+          </aside>}
         </div>
       </div>
 
