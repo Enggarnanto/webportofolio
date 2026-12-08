@@ -363,6 +363,20 @@ a.tools-card:hover, .service-pills a:hover {
 .tools-invite { border-top: 1px solid var(--line); }
 
 .clients-heading { margin-bottom: 28px; }
+.client-lane { overflow: hidden; margin-top: 12px; }
+.client-belt { display: flex; width: max-content; animation: client-slide 45s linear infinite; }
+.client-lane:nth-of-type(2) .client-belt { animation-direction: reverse; }
+.client-belt .client-grid { display: flex; flex: none; gap: 12px; padding-right: 12px; }
+.client-belt li { width: clamp(124px, 16vw, 180px); }
+.client-belt .client-grid img { animation: none; }
+.client-lanes label { cursor: pointer; }
+#pause-logos:checked ~ .client-lane .client-belt { animation-play-state: paused; }
+@keyframes client-slide { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .client-belt { animation: none; }
+  .client-lane { overflow-x: auto; }
+  .client-belt [aria-hidden="true"], #pause-logos, label[for="pause-logos"] { display: none; }
+}
 .site-header nav { flex-wrap: wrap; }
 .tag-list li[data-skill-tone="growth"] { --pill-bg: #d7f7e5; --pill-fg: #12533a; --pill-border: #9cdab8; }
 .tag-list li[data-skill-tone="creative"] { --pill-bg: #efe2ff; --pill-fg: #612b91; --pill-border: #d5b6f1; }

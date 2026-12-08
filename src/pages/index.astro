@@ -262,13 +262,23 @@ const clients = [
         <h2 id="clients-title">Our Client</h2>
         <p>Brand yang menggunakan layanan SEO saya untuk publikasi dan penempatan konten.</p>
       </header>
-      <ul class="client-grid">
-        {clients.map((client) => (
-          <li>
-            <img src={`${base}images/clients/${client.slug}.webp`} alt={client.name} loading="lazy" decoding="async" />
-          </li>
+      <div class="client-lanes">
+        <input id="pause-logos" type="checkbox" />
+        <label for="pause-logos">Jeda animasi logo</label>
+        {[0, 1, 2].map((row) => (
+          <div class="client-lane">
+            <div class="client-belt">
+              {[false, true].map((copy) => (
+                <ul class="client-grid" aria-hidden={copy || undefined}>
+                  {clients.filter((_, index) => index % 3 === row).map((client) => (
+                    <li><img src={`${base}images/clients/${client.slug}.webp`} alt={copy ? '' : client.name} loading="lazy" decoding="async" /></li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
         ))}
-      </ul>
+      </div>
     </div>
   </section>
 
